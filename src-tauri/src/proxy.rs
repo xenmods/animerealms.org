@@ -18,6 +18,7 @@ use crate::downloader;
 use crate::providers;
 
 #[derive(Deserialize)]
+#[allow(dead_code)]
 pub struct FetchParams {
     pub url: String,
     pub ref_: Option<String>,

@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Anime Realms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "org.animerealms.desktop",
 
   "build": {
@@ -34,7 +34,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/64x64.png",
@@ -48,7 +48,17 @@
       "standalone/**/*",
       "binaries/*"
     ],
-
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      },
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-37",
+          "libayatana-appindicator3-1"
+        ]
+      }
+    },
     "windows": {
       "nsis": {
         "installMode": "currentUser",

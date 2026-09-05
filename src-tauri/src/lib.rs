@@ -309,7 +309,11 @@ fn ensure_backend_server(resource_dir: Option<&std::path::Path>) {
                     .env("PORT", "3000")
                     .env("HOSTNAME", "127.0.0.1")
                     .env("AUTH_TRUST_HOST", "true")
-                    .env("NEXTAUTH_URL", "http://localhost:3000");
+                    .env("NEXTAUTH_URL", "http://localhost:3000")
+                    .env("AUTH_URL", "http://localhost:3000")
+                    .env("AUTH_SECRET", "animerealms-desktop-app-secret-key-39282")
+                    .env("NEXTAUTH_SECRET", "animerealms-desktop-app-secret-key-39282")
+                    .env("IS_DESKTOP", "true");
 
                 if let Ok(appdata) = std::env::var("APPDATA") {
                     let log_dir = std::path::PathBuf::from(appdata).join("AnimeRealms");

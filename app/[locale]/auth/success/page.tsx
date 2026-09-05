@@ -15,6 +15,7 @@ export default function AuthSuccessPage() {
       fetch("/api/auth/desktop-sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ user: session.user }),
       }).then(() => setSynced(true));
     }

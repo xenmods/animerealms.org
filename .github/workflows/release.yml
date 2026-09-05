@@ -17,12 +17,13 @@ jobs:
           - platform: 'windows-latest'
             args: ''
           - platform: 'ubuntu-22.04'
-            args: '--bundles appimage,deb'
+            args: '--bundles appimage,deb --verbose'
 
     runs-on: ${{ matrix.platform }}
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
       NO_STRIP: 'true'
+      ARCH: 'x86_64'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -56,7 +57,8 @@ jobs:
             libssl-dev \
             libayatana-appindicator3-dev \
             librsvg2-dev \
-            libfuse2
+            libfuse2 \
+            patchelf
 
       - name: Install project dependencies
         run: bun install
@@ -76,6 +78,9 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          NO_STRIP: 'true'
+          ARCH: 'x86_64'
         with:
           tagName: ${{ github.ref_name }}
           releaseName: 'Anime Realms Desktop ${{ github.ref_name }}'

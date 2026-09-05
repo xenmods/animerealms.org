@@ -1,11 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-let latestSessionData: {
-  token?: string;
-  cookies?: Array<{ name: string; value: string }>;
-  user?: any;
-  timestamp: number;
-} | null = null;
+import { getDesktopSession, setDesktopSession } from "@/lib/desktop-auth-sync";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,12 +12,11 @@ export async function POST(req: NextRequest) {
 
     const cookies = req.cookies.getAll();
 
-    latestSessionData = {
+    setDesktopSession({
       token: token,
       cookies: cookies.map((c) => ({ name: c.name, value: c.value })),
       user: body.user,
-      timestamp: Date.now(),
-    };
+    });
 
     return NextResponse.json({ success: true });
   } catch (err: any) {
@@ -35,16 +28,14 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET() {
-  if (latestSessionData && Date.now() - latestSessionData.timestamp > 300000) {
-    latestSessionData = null;
-  }
+  const session = getDesktopSession();
 
-  if (latestSessionData && (latestSessionData.token || latestSessionData.user)) {
+  if (session && (session.token || session.user)) {
     return NextResponse.json({
       authenticated: true,
-      user: latestSessionData.user,
-      token: latestSessionData.token,
-      hasToken: Boolean(latestSessionData.token),
+      user: session.user,
+      token: session.token,
+      hasToken: Boolean(session.token),
     });
   }
 

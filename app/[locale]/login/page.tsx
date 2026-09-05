@@ -40,14 +40,10 @@ export default function LoginPage() {
       try {
         const res = await fetch("/api/auth/desktop-sync");
         const data = await res.json();
-        if (data.authenticated) {
+        if (data.authenticated && data.token) {
           setWaitingAuth(false);
           toast.success(`Welcome back, ${data.user?.name || "User"}!`);
-          if (data.token) {
-            window.location.href = `/api/auth/desktop-apply-session?token=${encodeURIComponent(data.token)}`;
-          } else {
-            window.location.href = "/";
-          }
+          window.location.href = `/api/auth/desktop-apply-session?token=${encodeURIComponent(data.token)}`;
         }
       } catch (e) {
         // ignore polling error
