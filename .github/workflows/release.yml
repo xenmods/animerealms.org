@@ -63,6 +63,12 @@ jobs:
       - name: Install project dependencies
         run: bun install
 
+      - name: Clean incompatible optional binaries
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          rm -rf node_modules/@img/sharp-linuxmusl* || true
+
+
       - name: Prepare Node runtime binary
         shell: bash
         run: |
